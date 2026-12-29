@@ -1,0 +1,15 @@
+name: It blamed the wrong program / Обвинила не того
+description: Wrong or missing event / Неверное или пропущенное событие
+body:
+  - type: textarea
+    attributes:
+      label: What really happened? / Что было на самом деле?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: What did the app say? / Что показала программа?
+      description: A screenshot is fine. Check that the command line has no passwords. / Можно скриншот. Проверь, что в командной строке нет паролей.
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Windows version / Версия Windows

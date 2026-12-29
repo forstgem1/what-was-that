@@ -1,0 +1,32 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish src -c Release -p:PublishSingleFile=true -o dist
+      - run: |
+          Copy-Item LICENSE dist
+          Copy-Item src/fonts/OFL.txt dist/FONT-LICENSE.txt
+          Compress-Archive dist/* WhatWasThat.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhatWasThat
+          path: WhatWasThat.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          gh release view $env:GITHUB_REF_NAME
+          if ($LASTEXITCODE -eq 0) { gh release upload $env:GITHUB_REF_NAME WhatWasThat.zip --clobber }
+          else { gh release create $env:GITHUB_REF_NAME WhatWasThat.zip --title "What Was That? $env:GITHUB_REF_NAME" --generate-notes }
+        env:
+          GH_TOKEN: ${{ github.token }}

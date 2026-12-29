@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>WhatWasThat</AssemblyName>
+    <RootNamespace>WhatWasThat</RootNamespace>
+    <AssemblyTitle>What Was That?</AssemblyTitle>
+    <Product>What Was That?</Product>
+    <Version>0.1.0</Version>
+    <Company>Iluvra</Company>
+    <Copyright>© 2026 Iluvra, MIT License</Copyright>
+    <PackageProjectUrl>https://iluvra.com</PackageProjectUrl>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <NoWarn>WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup><Resource Include="fonts\*.ttf" /></ItemGroup>
+</Project>
